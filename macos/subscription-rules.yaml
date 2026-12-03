@@ -1,0 +1,18 @@
+---
+prepend:
+- DOMAIN-SUFFIX,localhost,DIRECT
+- DOMAIN-SUFFIX,local,DIRECT
+- GEOIP,LAN,DIRECT,no-resolve
+- DOMAIN-SUFFIX,shanghaitech.edu.cn,DIRECT
+- DOMAIN-KEYWORD,shanghaitech,DIRECT
+- RULE-SET,Notion-Local,DIRECT
+- RULE-SET,FlowUs-Local,DIRECT
+- PROCESS-PATH-REGEX,/(Notion|FlowUs)\.app/Contents/,DIRECT
+- PROCESS-PATH-REGEX,/(ChatGPT|Codex|Antigravity)\.app/Contents/,Proxy
+- PROCESS-NAME,codex,Proxy
+- PROCESS-NAME,agy,Proxy
+- PROCESS-PATH-REGEX,/(\.gemini/antigravity/bin/agentapi|Library/Application Support/Antigravity/bin/agy-node)$,Proxy
+- RULE-SET,OpenAI-Local,Proxy
+- RULE-SET,Antigravity-Local,Proxy
+append: []
+delete: []
